@@ -32,7 +32,7 @@ class Dataset(torch.utils.data.Dataset):
 
     def __getitem__(self, index):
         ID = self.list_IDs[index]
-        cv_in = cv2.imread('/scratch/ab9738/pollution_img/data/'+self.filenames[ID]+'.jpg',1) # color
+        cv_in = cv2.imread('/scratch/ab9738/cctv_pollution/data/'+self.filenames[ID]+'.jpg',1) # color
         pil_in = Image.fromarray(cv_in)
         X = self.transform(pil_in)
         y = self.ppm[ID]
